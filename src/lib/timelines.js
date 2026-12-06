@@ -7,7 +7,7 @@ export function interestTimeline(data, roadmap) {
     { key: 'start', label: formatMonth(data.depositMonth), value: formatShort(data.principal), status: 'past' },
     ...rows.map((row, i) => ({
       key: row.payoutDate,
-      label: formatMonth(row.payoutDate.slice(0, 7)),
+      label: formatDate(row.payoutDate),
       value: formatShort(row.total),
       status: row.status,
       note:
@@ -84,7 +84,7 @@ export function paymentTimeline(data, plan) {
     { key: 'start', label: formatMonth(data.depositMonth), status: 'past', value: null },
     ...plan.rows.map((row, i) => ({
       key: row.payoutDate,
-      label: formatMonth(row.payoutDate.slice(0, 7)),
+      label: formatDate(row.payoutDate),
       value: row.budget !== null ? `+${formatShort(row.budget)}` : null,
       status: row.status,
       highlight: row.withdraw > 0,

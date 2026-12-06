@@ -22,6 +22,8 @@ const withSync = (data) => ({
   ...data,
   periods: syncDisabled(data.periods, todayKey()),
   debts: (data.debts ?? []).map(normalizeDebt),
+  // /debt-2's own debt list: independent of `debts` (no end-of-month rounding on its dueDate).
+  debt2: data.debt2 ?? [],
   // Office check-ins (added later: older data gets the default Oct–Dec goal).
   checkins: { ...DEFAULT_CHECKINS, ...data.checkins, days: { ...data.checkins?.days } },
 })
@@ -39,8 +41,11 @@ export function isValidData(value) {
 
 /**
  * Brings saved data up to date with a newer src/data/data.json (its "version" went up):
- * debts and withdrawals added to the file are appended to the saved data. Everything already saved
- * is kept as is, and a debt (same id or name) or withdrawal (same id or amount) already there is not added again.
+ * debts and withdrawals added to the file are appended to the saved data, a period's stored
+ * `total` (used as-is by /debt-2, with no recalculation) is filled in where the saved period is
+ * missing one, and `debt2` (also /debt-2's own list) is taken wholesale from the seed when the
+ * saved data has none yet. Everything already saved is kept as is, and a debt (same id or name),
+ * withdrawal (same id or amount) or total already there is not added again / not overwritten.
  * Runs once per version, so something deleted afterwards stays deleted.
  */
 export function mergeSeed(saved, seedData = seed) {
@@ -49,14 +54,26 @@ export function mergeSeed(saved, seedData = seed) {
   const debts = saved.debts ?? []
   const known = new Set(debts.flatMap((d) => [d.id, d.name?.trim().toLowerCase()]))
   const added = (seedData.debts ?? []).filter((d) => !known.has(d.id) && !known.has(d.name?.trim().toLowerCase()))
-  const seedWithdrawals = new Map((seedData.periods ?? []).map((p) => [p.payoutDate, p.withdrawals ?? []]))
+  const seedByDate = new Map((seedData.periods ?? []).map((p) => [p.payoutDate, p]))
   const periods = (saved.periods ?? []).map((p) => {
+    const seedPeriod = seedByDate.get(p.payoutDate)
+    if (!seedPeriod) return p
     // Same id, or same amount (typed in by hand before it was in data.json): already there.
     const have = new Set((p.withdrawals ?? []).flatMap((w) => [w.id, Number(w.amount)]))
-    const missing = (seedWithdrawals.get(p.payoutDate) ?? []).filter((w) => !have.has(w.id) && !have.has(w.amount))
-    return missing.length ? { ...p, withdrawals: [...(p.withdrawals ?? []), ...clone(missing)] } : p
+    const missing = (seedPeriod.withdrawals ?? []).filter((w) => !have.has(w.id) && !have.has(w.amount))
+    return {
+      ...p,
+      ...(missing.length && { withdrawals: [...(p.withdrawals ?? []), ...clone(missing)] }),
+      ...(p.total == null && seedPeriod.total != null && { total: seedPeriod.total }),
+    }
   })
-  return { ...saved, version: seedVersion, debts: [...debts, ...clone(added)], periods }
+  return {
+    ...saved,
+    version: seedVersion,
+    debts: [...debts, ...clone(added)],
+    periods,
+    debt2: saved.debt2 ?? clone(seedData.debt2 ?? []),
+  }
 }
 
 function load() {

@@ -7,6 +7,7 @@ import { planRepayment } from '@/lib/repayment'
 import { navigate, usePath } from '@/lib/router'
 import { useAppData } from '@/lib/store'
 import { CheckinPage } from '@/pages/checkin'
+import { Debt2Page } from '@/pages/debt-2'
 import { DebtsPage } from '@/pages/debts'
 import { LandingPage } from '@/pages/landing'
 import { OverviewPage } from '@/pages/overview'
@@ -43,6 +44,8 @@ function App() {
     >
       {page === 'debts' ? (
         <DebtsPage data={data} roadmap={roadmap} plan={plan} actions={actions} />
+      ) : page === 'debt2' ? (
+        <Debt2Page data={data} />
       ) : (
         <OverviewPage data={data} roadmap={roadmap} actions={actions} />
       )}
