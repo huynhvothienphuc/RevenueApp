@@ -1,11 +1,11 @@
 {
-  "version": 3,
+  "version": 5,
   "principal": 253000000,
   "depositMonth": "2026-09",
   "interestRate": 0.1,
   "interestCap": 30000000,
   "periods": [
-    { "payoutDate": "2026-10-27", "deposit": 0, "disabled": false },
+    { "payoutDate": "2026-10-27", "deposit": 0, "disabled": false, "total": 278300000 },
     {
       "payoutDate": "2026-11-27",
       "deposit": 0,
@@ -13,14 +13,15 @@
       "withdrawals": [
         { "id": "r1", "amount": 3700000 },
         { "id": "r2", "amount": 8600000 }
-      ]
+      ],
+      "total": 292600000
     },
-    { "payoutDate": "2026-12-27", "deposit": 0, "disabled": false },
-    { "payoutDate": "2027-01-27", "deposit": 0, "disabled": false },
-    { "payoutDate": "2027-02-27", "deposit": 0, "disabled": false },
-    { "payoutDate": "2027-03-27", "deposit": 0, "disabled": false },
-    { "payoutDate": "2027-04-27", "deposit": 0, "disabled": false },
-    { "payoutDate": "2027-05-27", "deposit": 0, "disabled": false }
+    { "payoutDate": "2026-12-27", "deposit": 0, "disabled": false, "total": 321860000 },
+    { "payoutDate": "2027-01-27", "deposit": 0, "disabled": false, "total": 351860000 },
+    { "payoutDate": "2027-02-27", "deposit": 0, "disabled": false, "total": 381860000 },
+    { "payoutDate": "2027-03-27", "deposit": 0, "disabled": false, "total": 411860000 },
+    { "payoutDate": "2027-04-27", "deposit": 0, "disabled": false, "total": 441860000 },
+    { "payoutDate": "2027-05-27", "deposit": 0, "disabled": false, "total": 471860000 }
   ],
   "debts": [
     {
@@ -59,6 +60,14 @@
       "amount": 60000000,
       "dueDate": null
     }
+  ],
+  "debt2": [
+    { "id": "d2-1", "name": "Hưng", "amount": 55000000, "dueDate": "2027-03-05" },
+    { "id": "d2-2", "name": "Phúc", "amount": 5000000, "dueDate": "2027-01-01" },
+    { "id": "d2-3a", "name": "Châu (lần 1 — trước Tết)", "amount": 10000000, "dueDate": "2027-01-31" },
+    { "id": "d2-5", "name": "Đ", "amount": 26000000, "dueDate": null },
+    { "id": "d2-3b", "name": "Châu (lần 1 — còn lại)", "amount": 110000000, "dueDate": null },
+    { "id": "d2-4", "name": "Châu (lần 2)", "amount": 70000000, "dueDate": null }
   ],
   "checkins": {
     "goal": 36,
